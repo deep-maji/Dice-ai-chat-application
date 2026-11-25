@@ -8,9 +8,8 @@ import "../styles/Auth.css";
 import axios from "axios";
 
 
-// const passwordRegex: RegExp = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&])[A-Za-z\d@$!%*?&]{6,8}$/;
 const fullNameRegex: RegExp = /^[A-Za-z]+(?: [A-Za-z]+)+$/;
-const passwordRegex = /^[A-Za-z\d]{6,20}$/;
+const passwordRegex = /^[A-Za-z\d]{6,}$/;
 const emailRegex: RegExp = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 const Auth: React.FC = () => {

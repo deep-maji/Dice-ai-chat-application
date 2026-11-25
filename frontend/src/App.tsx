@@ -1,29 +1,29 @@
 import { createBrowserRouter, RouterProvider } from 'react-router-dom'
-import PageNotFound from './pages/PageNotFound'
-import Auth from './pages/Auth'
-import Home from './pages/Home'
-// import Chat from './pages/Chat'
-// import Test from './pages/test/ChatTest'
-import ChatDashBoard from './pages/ChatDashBoard'
+import PageNotFound from './components/PageNotFound/PageNotFound'
+// import Auth from './pages/Auth'
+import Login from './components/Login-SignUp/Login'
+import SignUp from "./components/Login-SignUp/SignUp"
+import ChatDashBoard from './components/ChatDashboard/ChatDashBoard'
 import './App.css'
-import LayOut from './pages/LayOut'
+import Layout from "./Layout"
 import ProtectedRoute from './utils/ProtectedRoute'
 import IsVerify from './utils/IsVerify'
-import Verify from "../src/pages/Verify"
+import Verify from "./components/VerifyPage/Verify"
 import PersistentLogin from './utils/PersistentLogin'
 import IsAuthRequired from './utils/IsAuthRequired'
-import { useContext, useEffect } from 'react'
-import ThemeContext from './contexts/ThemeContext'
+import Home from '@/components/Home/Home'
 
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <LayOut />,
+    element: <Layout />,
     children: [
       {
         element: <PersistentLogin />,
         children: [
-          { path: "/", index: true, element: <Home /> }
+          {
+            path: "", element: <Home />,
+          },
         ]
       },
 
@@ -32,15 +32,11 @@ const router = createBrowserRouter([
         element: <PersistentLogin />,
         children: [
           {
-            element: <ProtectedRoute />,
-            children: [
-              { path: "c/", element: <ChatDashBoard /> },
-              { path: "c/:id", element: <ChatDashBoard /> },
-            ]
-          },
-          {
             element: <IsAuthRequired />,
-            children: [{ path: "auth", element: <Auth /> }]
+            children: [
+              { path: "login", element: <Login /> },
+              { path: "signup", element: <SignUp /> }
+            ]
           },
         ]
       },
@@ -53,27 +49,27 @@ const router = createBrowserRouter([
       { path: "*", element: <PageNotFound /> }
     ]
   },
-  // {
-  //   path: "/test",
-  //   element: <Test />
-  // }
+
+  // Chat Route outside of Main Outlet
+  {
+    element: <PersistentLogin />,
+    children: [
+      {
+        element: <ProtectedRoute />,
+        children: [
+          { path: "c/", element: <ChatDashBoard /> },
+          { path: "c/:id", element: <ChatDashBoard /> },
+        ]
+      },
+    ]
+  },
 ]);
 
 function App() {
 
-  const themeContext = useContext(ThemeContext);
-
-  useEffect(() => {
-    const htmlTag = window.document.querySelector("[data-theme]");
-
-    if (themeContext) {
-      htmlTag?.setAttribute("data-theme", themeContext?.theme);
-    }
-  }, [themeContext?.theme])
-
   return (
     <>
-      <RouterProvider router={router}></RouterProvider>
+      <RouterProvider router={router} />
     </>
   )
 }

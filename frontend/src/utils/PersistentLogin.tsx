@@ -34,13 +34,14 @@ function PersistentLogin() {
   return (
     <>
       {
-        loading ? <div className="bg-surface relative text-on-surface h-screen w-screen">
+        loading ? 
+        <div className="bg-surface relative text-on-surface w-full">
           <div className="fixed inset-0 z-0 pointer-events-none">
             <div className="absolute top-[-10%] right-[-5%] w-200 h-200 ethereal-blur"></div>
             <div className="absolute bottom-[-10%] left-[-5%] w-100 h-100 ethereal-blur" style={{ "background": "radial-gradient(circle, #2f2ebe 0%, transparent 70%)" }}></div>
           </div>
 
-          <div className="flex items-center justify-center h-screen">
+          <div className="flex items-center justify-center h-100">
             <TailSpin
               visible={true}
               height="50"

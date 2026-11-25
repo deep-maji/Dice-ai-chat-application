@@ -6,7 +6,7 @@ export default function IsVerify() {
   const location = useLocation();
 
   if (auth === null) {
-    return <Navigate to="/auth" state={{ from: location }} replace></Navigate>
+    return <Navigate to="/login" state={{ from: location }} replace></Navigate>
   }
 
   if (auth !== null && auth.user.verified) {

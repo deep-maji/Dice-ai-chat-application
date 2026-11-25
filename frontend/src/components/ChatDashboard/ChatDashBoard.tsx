@@ -4,21 +4,16 @@ import {
   SidebarProvider,
 } from "@/components/ui/sidebar"
 
-import { creatNewMessage, deleteThread, getAllThreadHistroy, getChatById } from "../apis/Chat.api";
+import { creatNewMessage, deleteThread, getAllThreadHistroy, getChatById } from "@/apis/Chat.api";
 import { useNavigate, useLocation, useParams } from "react-router-dom";
-import type { ChatMessage, ChatsHistroy } from "../types/types";
-import useAxiosPrivate from "../hooks/useAxiosPrivate";
+import type { ChatMessage, ChatsHistroy } from "@/types/types";
+import useAxiosPrivate from "@/hooks/useAxiosPrivate";
 import { useEffect, useState } from "react";
-import { useAuth } from "../hooks/useAuth";
+import { useAuth } from "@/hooks/useAuth";
 import type { AxiosResponse } from "axios";
-import { logoutUser } from "../apis/Auth";
+import { logoutUser } from "@/apis/Auth";
 import { v4 as uuidv4 } from "uuid";
 import axios from "axios";
-import "../styles/Chat.css";
-// import ThemeContext from "../contexts/ThemeContext";
-
-
-
 
 import { Chat } from "@/components/chat"
 

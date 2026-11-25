@@ -1,9 +1,9 @@
 import React, { useEffect, useRef, useState } from "react";
-import { getVerified, reSendOTP } from "../apis/Auth";
+import { getVerified, reSendOTP } from "../../apis/Auth";
 import { TailSpin } from 'react-loader-spinner';
 import { useNavigate } from "react-router-dom";
-import { useAuth } from "../hooks/useAuth";
-import "../styles/Verify.css"
+import { useAuth } from "../../hooks/useAuth";
+import "../../styles/Verify.css";
 import axios from "axios";
 
 
