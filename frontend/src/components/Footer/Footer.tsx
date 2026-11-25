@@ -1,11 +1,9 @@
-import React from 'react'
-
 function Footer() {
   return (
     <div className='w-full border-t p-4 flex flex-col justify-center items-center'>
       {/* Logo */}
       <div className='font-bold text-6xl'>
-        {import.meta.env.VITE_APP_NAME}
+        {import.meta.env.VITE_APP_NAME || "Dice"}
       </div>
 
       {/* Copy right section */}

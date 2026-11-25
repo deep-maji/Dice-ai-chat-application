@@ -15,7 +15,7 @@ function Header() {
         {/* Logo */}
         <Link to="/">
           <div>
-            {import.meta.env.VITE_APP_NAME}
+            {import.meta.env.VITE_APP_NAME || "Dice"}
           </div>
         </Link>
 

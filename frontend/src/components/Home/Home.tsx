@@ -4,7 +4,6 @@ import {
   BrainCircuit,
   MessageSquareText,
   ShieldCheck,
-  Sparkles,
   WandSparkles,
 } from "lucide-react";
 import { Link } from "react-router-dom";
