@@ -3,7 +3,7 @@ import { useNavigate, useLocation, useParams, Link } from "react-router-dom";
 import type { ChatMessage, ChatsHistroy } from "../types/types";
 import useAxiosPrivate from "../hooks/useAxiosPrivate";
 import { TailSpin } from "react-loader-spinner";
-import { useContext, useEffect, useState } from "react";
+import { useEffect, useState } from "react";
 import { useAuth } from "../hooks/useAuth";
 import type { AxiosResponse } from "axios";
 import { logoutUser } from "../apis/Auth";
@@ -12,7 +12,6 @@ import { v4 as uuidv4 } from "uuid";
 import remarkGfm from 'remark-gfm';
 import axios from "axios";
 import "../styles/Chat.css";
-import ThemeContext from "../contexts/ThemeContext";
 
 
 export default function Chat() {
@@ -43,17 +42,6 @@ export default function Chat() {
   const [settingsModal, setStettingModal] = useState<boolean>(false);
 
   const [mobileMenuOpen, setMobileMenuOpen] = useState<boolean>(false);
-
-  // ThemeContext
-  const themeContext = useContext(ThemeContext);
-
-  const handleTheme = (themeSettings: "system" | "dark" | "light") => {
-    if (themeSettings === "system") {
-      themeContext?.setTheme(window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light");
-      return;
-    }
-    themeContext?.setTheme(themeSettings);
-  }
 
   // useEffect and functions
   const handleLogout = async () => {
@@ -343,7 +331,7 @@ export default function Chat() {
               <div className="w-full flex justify-between p-4 border-b">
                 <div><h2>Apperence</h2></div>
                 <div className="bg-surface rounded-[12px] cursor-pointer">
-                  <select className="bg-surface hover:bg-on-hover p-1 rounded-[12px] focus:outline-0" name="theme" id="theme" onChange={(e: React.ChangeEvent<HTMLSelectElement>) => handleTheme(e.target.value as "system" | "dark" | "light")}>
+                  <select className="bg-surface hover:bg-on-hover p-1 rounded-[12px] focus:outline-0" name="theme" id="theme">
                     <option value="system">System</option>
                     <option value="dark">Dark</option>
                     <option value="light">Light</option>
