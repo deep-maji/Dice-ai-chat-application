@@ -12,6 +12,8 @@ import Verify from "./components/VerifyPage/Verify"
 import PersistentLogin from './utils/PersistentLogin'
 import IsAuthRequired from './utils/IsAuthRequired'
 import Home from '@/components/Home/Home'
+import { ThemeProvider } from '@/contexts/theme'
+import { useEffect, useState } from 'react'
 
 const router = createBrowserRouter([
   {
@@ -67,9 +69,26 @@ const router = createBrowserRouter([
 
 function App() {
 
+  const [themeMode, setThemeMode] = useState("Light");
+
+  const darkTheme = () => {
+    setThemeMode("Dark");
+  }
+
+  const lightTheme = () => {
+    setThemeMode("Light");
+  }
+
+  useEffect(() => {
+    window.document.querySelector("html")?.classList.remove("dark", "light");
+    window.document.querySelector("html")?.classList.add(themeMode.toLowerCase());
+  }, [themeMode])
+
   return (
     <>
-      <RouterProvider router={router} />
+      <ThemeProvider value={{ themeMode, darkTheme, lightTheme }}>
+        <RouterProvider router={router} />
+      </ThemeProvider>
     </>
   )
 }

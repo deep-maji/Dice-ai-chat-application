@@ -52,6 +52,7 @@ import { Bubble, BubbleContent } from "@/components/ui/bubble"
 import type { ChatMessage, ChatsHistroy } from "../types/types";
 import Markdown from "react-markdown"
 import { SidebarTrigger } from "./ui/sidebar"
+import { ThemeMenu } from "@/components/ThemeCompo/ThemeMenu"
 
 interface ChatProps {
   threadMessages: ChatMessage[];
@@ -88,23 +89,26 @@ export function Chat({ threadMessages, isLoading, threadError, title, handleNavi
             </div>
           </div>
 
-          <Tooltip>
-            <TooltipTrigger
-              render={
-                <Button
-                  onClick={handleNavigateToNewThread}
-                  variant="outline"
-                  size="icon"
-                  aria-label="New Thread"
-                >
-                  <PencilSparkles />
-                </Button>
-              }
-            />
-            <TooltipContent>
-              <p>New Thread</p>
-            </TooltipContent>
-          </Tooltip>
+          <div className="flex items-center gap-2">
+            <ThemeMenu />
+            <Tooltip>
+              <TooltipTrigger
+                render={
+                  <Button
+                    onClick={handleNavigateToNewThread}
+                    variant="outline"
+                    size="icon"
+                    aria-label="New Thread"
+                  >
+                    <PencilSparkles />
+                  </Button>
+                }
+              />
+              <TooltipContent>
+                <p>New Thread</p>
+              </TooltipContent>
+            </Tooltip>
+          </div>
         </div>
 
         {/* Empty Chat */}
