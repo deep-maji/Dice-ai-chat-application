@@ -8,12 +8,13 @@ import { TailSpin } from 'react-loader-spinner';
 
 
 function PersistentLogin() {
-
   const [loading, setLoading] = useState<boolean>(true);
   const { auth } = useAuth();
   const refresh = useRefreshToken();
 
   useEffect(() => {
+    let isActive = true;
+
     const verifyRefreshToken = async () => {
       try {
         await refresh();
@@ -21,41 +22,44 @@ function PersistentLogin() {
         if (axios.isAxiosError(error)) {
           console.error("Verify refresh token : ", error);
         }
-      }
-      finally {
-        setLoading(false);
+      } finally {
+        if (isActive) {
+          setLoading(false);
+        }
       }
     }
 
-    !auth?.accessToken ? verifyRefreshToken() : setLoading(false);
-  }, []);
+    if (!auth?.accessToken) {
+      verifyRefreshToken();
+    } else {
+      setLoading(false);
+    }
 
+    return () => {
+      isActive = false;
+    };
+  }, [auth?.accessToken, refresh]);
 
   return (
-    <>
-      {
-        loading ? 
-        <div className="bg-surface relative text-on-surface w-full">
-          <div className="fixed inset-0 z-0 pointer-events-none">
-            <div className="absolute top-[-10%] right-[-5%] w-200 h-200 ethereal-blur"></div>
-            <div className="absolute bottom-[-10%] left-[-5%] w-100 h-100 ethereal-blur" style={{ "background": "radial-gradient(circle, #2f2ebe 0%, transparent 70%)" }}></div>
-          </div>
-
-          <div className="flex items-center justify-center h-100">
-            <TailSpin
-              visible={true}
-              height="50"
-              width="50"
-              color="var(--loader-color)"
-              ariaLabel="tail-spin-loading"
-              radius="1"
-              wrapperStyle={{}}
-              wrapperClass=""
-            />
-          </div>
-        </div> : <Outlet></Outlet>
-      }
-    </>
+    loading ? (
+      <div
+        className="fixed inset-0 z-[100] flex items-center justify-center bg-background text-foreground"
+        role="status"
+        aria-live="polite"
+        aria-label="Loading"
+      >
+        <TailSpin
+          visible={true}
+          height="48"
+          width="48"
+          color="var(--primary)"
+          ariaLabel="tail-spin-loading"
+          radius="1"
+        />
+      </div>
+    ) : (
+      <Outlet />
+    )
   )
 }
 

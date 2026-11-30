@@ -69,7 +69,7 @@ const router = createBrowserRouter([
 
 function App() {
 
-  const [themeMode, setThemeMode] = useState("Light");
+  const [themeMode, setThemeMode] = useState(localStorage.getItem("themeMode") || "Light");
 
   const darkTheme = () => {
     setThemeMode("Dark");
@@ -80,9 +80,19 @@ function App() {
   }
 
   useEffect(() => {
+    const theme = localStorage.getItem("themeMode")
+
+    if (theme) {
+      setThemeMode(theme);
+    }
+  }, [])
+
+  useEffect(() => {
     window.document.querySelector("html")?.classList.remove("dark", "light");
     window.document.querySelector("html")?.classList.add(themeMode.toLowerCase());
+    localStorage.setItem("themeMode", themeMode);
   }, [themeMode])
+
 
   return (
     <>

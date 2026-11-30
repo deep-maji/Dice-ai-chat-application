@@ -2,11 +2,12 @@ import type { AuthState } from "../types/types";
 import type { AxiosResponse } from "axios";
 import { refreshToken } from "../apis/Auth";
 import { useAuth } from "./useAuth";
+import { useCallback } from "react";
 
 export function useRefreshToken() {
   const { auth, setAuth } = useAuth();
 
-  const refresh = async () => {
+  const refresh = useCallback(async () => {
     let data: any;
     try {
       const respone: AxiosResponse | null = await refreshToken();
@@ -31,7 +32,7 @@ export function useRefreshToken() {
     }
 
     return data ? data.accessToken : null;
-  }
+  }, [auth, setAuth]);
 
   return refresh;
 }
